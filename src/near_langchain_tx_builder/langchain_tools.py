@@ -105,6 +105,11 @@ class NEARTransactionBuilderToolkit:
                 args_schema=TemplateInput,
                 func=self._apply_template,
             ),
+            StructuredTool.from_function(
+                name="near_list_tx_templates",
+                description="List built-in NEAR transaction templates with brief descriptions.",
+                func=self._list_templates,
+            ),
         ]
 
     def _build_transfer(self, **kwargs: Any) -> str:
@@ -140,6 +145,12 @@ class NEARTransactionBuilderToolkit:
     def _apply_template(self, **kwargs: Any) -> str:
         try:
             return _safe_json(self.builder.apply_template(**kwargs))
+        except Exception as exc:
+            return _wrap_error(exc)
+
+    def _list_templates(self) -> str:
+        try:
+            return _safe_json(self.builder.list_templates())
         except Exception as exc:
             return _wrap_error(exc)
 

@@ -32,6 +32,7 @@ tools = get_near_transaction_tools()
 # - near_estimate_tx_gas
 # - near_simulate_tx
 # - near_apply_tx_template
+# - near_list_tx_templates
 ```
 
 ## Manual Usage
@@ -101,3 +102,10 @@ This package simulates via:
 ## License
 
 MIT
+
+
+## Reliability
+
+- NEAR RPC fallback endpoints with retries/backoff
+- Improved RPC error details for easier debugging
+- CI workflow (tests + build)

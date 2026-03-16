@@ -76,3 +76,12 @@ def test_apply_template() -> None:
         variables={"amount_near": "2"},
     )
     assert tx["metadata"]["kind"] == "transfer"
+
+
+def test_list_templates() -> None:
+    builder = NEARTransactionBuilder(rpc_client=FakeRPC())
+    data = builder.list_templates()
+    assert data["count"] >= 4
+    names = {x["name"] for x in data["templates"]}
+    assert "simple_transfer" in names
+    assert "ft_transfer" in names

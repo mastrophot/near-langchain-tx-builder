@@ -11,4 +11,4 @@ __all__ = [
     "get_near_transaction_tools",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

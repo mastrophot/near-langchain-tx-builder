@@ -6,7 +6,7 @@ from typing import Any, Optional
 from .errors import NEARTxBuilderError
 from .models import FunctionCallActionParams, NEARTransaction, TransferActionParams, TxAction, near_to_yocto, validate_account_id
 from .rpc import NEARRPCClient
-from .templates import get_template
+from .templates import get_template, get_template_summaries
 
 YOCTO_PER_NEAR = Decimal("1000000000000000000000000")
 TGAS_TO_GAS = 1_000_000_000_000
@@ -321,3 +321,8 @@ class NEARTransactionBuilder:
             deposit_near=str(variables.get("deposit_near", action.get("deposit_near", "0"))),
             network=network,
         )
+
+    @staticmethod
+    def list_templates() -> dict[str, Any]:
+        templates = get_template_summaries()
+        return {"templates": templates, "count": len(templates)}

@@ -5,6 +5,7 @@ from typing import Any
 
 TEMPLATES: dict[str, dict[str, Any]] = {
     "simple_transfer": {
+        "description": "Single transfer action transaction template",
         "actions": [
             {
                 "type": "transfer",
@@ -13,6 +14,7 @@ TEMPLATES: dict[str, dict[str, Any]] = {
         ]
     },
     "ft_transfer": {
+        "description": "Fungible token transfer via ft_transfer",
         "actions": [
             {
                 "type": "function_call",
@@ -24,6 +26,7 @@ TEMPLATES: dict[str, dict[str, Any]] = {
         ]
     },
     "nft_transfer": {
+        "description": "NFT transfer via nft_transfer",
         "actions": [
             {
                 "type": "function_call",
@@ -35,6 +38,7 @@ TEMPLATES: dict[str, dict[str, Any]] = {
         ]
     },
     "contract_call": {
+        "description": "Generic state-changing contract call",
         "actions": [
             {
                 "type": "function_call",
@@ -52,3 +56,14 @@ def get_template(template_name: str) -> dict[str, Any]:
     if template_name not in TEMPLATES:
         raise KeyError(template_name)
     return deepcopy(TEMPLATES[template_name])
+
+
+def get_template_summaries() -> list[dict[str, Any]]:
+    return [
+        {
+            "name": name,
+            "description": payload.get("description", ""),
+            "actions_count": len(payload.get("actions", [])),
+        }
+        for name, payload in TEMPLATES.items()
+    ]
